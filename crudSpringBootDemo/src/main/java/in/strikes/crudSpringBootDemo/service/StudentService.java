@@ -19,11 +19,13 @@ public class StudentService {
 
     //could have directly given to repo but complex have condition to perform and check here
     public Student createStudent(Student studentReq) {
+        studentReq.setDeleted(false);
         return studentRepository.save(studentReq);
     }
 
     public Student getStudent(Long id) {
         Optional<Student> studentResp = studentRepository.findById(id);
+
         return studentResp.orElse(null);
         //        if(studentResp.isPresent())return studentResp.get();
 //        return null;
@@ -33,12 +35,14 @@ public class StudentService {
 //        List<Student> students = studentRepository.findAll();
 ////        if(!students.isEmpty())return students;
 //        return students;
-        return studentRepository.findAll();
+        return studentRepository.findByDeletedIsFalse();
     }
 
     public Student updateStudent(Long id, Student studentReq) {
-        Optional<Student> existing = studentRepository.findById(id);
+        Optional<Student> existing = studentRepository.findByIdAndDeletedIsFalse(id);
+
         if(existing.isEmpty())return null;
+
         Student stuSave = existing.get();
 
         stuSave.setName(studentReq.getName());
@@ -46,6 +50,7 @@ public class StudentService {
         stuSave.setSubject(studentReq.getSubject());
         stuSave.setEmail(studentReq.getEmail());
         stuSave.setAge(studentReq.getAge());
+        stuSave.setDeleted(false);
 
         return studentRepository.save(stuSave);
 
@@ -61,6 +66,22 @@ public class StudentService {
 
         return true;
     }
+
+    public Boolean deleteStudentSoftly(Long id) {
+        Optional<Student> existingStudent =
+                studentRepository.findByIdAndDeletedIsFalse(id);
+
+        if(existingStudent.isEmpty()) {
+            return false;
+        }
+
+        Student studentToSave = existingStudent.get();
+        studentToSave.setDeleted(true);
+        studentRepository.save(studentToSave);
+
+        return true;
+    }
+
     //1. END point listen (/app/students POST)
 
 
