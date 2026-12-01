@@ -1,22 +1,14 @@
 package in.strikes.crudSpringBootDemo.repository;
 
 import in.strikes.crudSpringBootDemo.entity.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
-@Component
-public class StudentRepository {
-
-    public Student saveStudent(Student studentReq) {
-        System.out.println("Inside Student Repository");
-        System.out.println("Exiting Student Repository");
-
-        Student s1 = new Student();
-        s1.setName("Aditya");
-        s1.setAge(28);
-        s1.setEmail("aditya@gmail.com");
-        s1.setRollNo(101);
-        s1.setSubject("Spring Framework");
-
-        return s1;
-    }
+@Repository
+public interface StudentRepository extends JpaRepository<Student,Long> {
+//    public Student saveStudent(Student studentReq) {
+//        return null;
+//    }
+    //no implementation or override becoz it is handled by extended jparepo at runtime
 }
