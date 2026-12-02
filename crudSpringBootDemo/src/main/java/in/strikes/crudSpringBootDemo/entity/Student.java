@@ -1,9 +1,6 @@
 package in.strikes.crudSpringBootDemo.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jdk.jfr.Enabled;
 
 @Entity
@@ -18,7 +15,8 @@ public class Student {
     private int rollNo;
     private String subject;
 
-    private Boolean deleted;
+    @Column(nullable = false)
+    private Boolean deleted=false;
 
     public Boolean getDeleted() {
         return deleted;

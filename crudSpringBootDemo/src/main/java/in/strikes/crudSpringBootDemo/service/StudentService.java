@@ -24,9 +24,7 @@ public class StudentService {
     }
 
     public Student getStudent(Long id) {
-        Optional<Student> studentResp = studentRepository.findById(id);
-
-        return studentResp.orElse(null);
+        return studentRepository.findByIdAndDeletedIsFalse(id).orElse(null);
         //        if(studentResp.isPresent())return studentResp.get();
 //        return null;
     }
