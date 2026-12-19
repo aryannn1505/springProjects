@@ -6,6 +6,8 @@
       <list>
         <option value="$PROJECT_DIR$/crudSpringBootDemo/pom.xml" />
         <option value="$PROJECT_DIR$/ServletCrudDemo/pom.xml" />
+        <option value="$PROJECT_DIR$/DTOs/crudDtoDemo/pom.xml" />
+        <option value="$PROJECT_DIR$/DTOs/dtodemo/pom.xml" />
       </list>
     </option>
   </component>
