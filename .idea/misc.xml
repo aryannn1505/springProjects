@@ -8,6 +8,10 @@
         <option value="$PROJECT_DIR$/ServletCrudDemo/pom.xml" />
         <option value="$PROJECT_DIR$/DTOs/crudDtoDemo/pom.xml" />
         <option value="$PROJECT_DIR$/DTOs/dtodemo/pom.xml" />
+        <option value="$PROJECT_DIR$/MVC/SpringMVCDemo/pom.xml" />
+        <option value="$PROJECT_DIR$/MVC/JSPDemo/pom.xml" />
+        <option value="$PROJECT_DIR$/profileDemo/pom.xml" />
+        <option value="$PROJECT_DIR$/filterDemo/pom.xml" />
       </list>
     </option>
   </component>
