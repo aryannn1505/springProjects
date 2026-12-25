@@ -10,6 +10,7 @@
         <module name="ServletCrudDemo" />
         <module name="profileDemo" />
         <module name="crudSpringBootDemo" />
+        <module name="filterDemo (1)" />
         <module name="crudDtoDemo" />
         <module name="SpringMVCDemo" />
         <module name="JSPDemo" />
@@ -25,6 +26,7 @@
       <module name="crudSpringBootDemo (1)" options="-parameters" />
       <module name="crudSpringBootDemo (2)" options="-parameters" />
       <module name="filterDemo" options="-parameters" />
+      <module name="filterDemo (1)" options="-parameters" />
       <module name="profileDemo" options="-parameters" />
     </option>
   </component>
